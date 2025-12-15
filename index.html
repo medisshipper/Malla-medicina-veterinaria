@@ -6,30 +6,26 @@
 
 <style>
 :root{
-  --principal:#5fcad0;
-  --principal-claro:#bfecef;
-  --gris:#e0e0e0;
-  --bloqueado:#f3c6c6;
+  --principal:#6fcfd4;
+  --gris:#e3e3e3;
+  --bloqueado:#f2c2c2;
   --fondo:#fafafa;
-  --texto:#333;
 }
 
 body{
-  margin:0;
-  font-family: "Segoe UI", sans-serif;
+  font-family:"Segoe UI", sans-serif;
   background:var(--fondo);
-  color:var(--texto);
+  margin:0;
 }
 
 h1{
   text-align:center;
   margin:20px 0 5px;
-  font-size:28px;
 }
 
 h2{
   text-align:center;
-  margin:0 0 25px;
+  margin-bottom:25px;
   font-weight:normal;
   color:#666;
 }
@@ -37,12 +33,12 @@ h2{
 .malla{
   display:grid;
   grid-template-columns: repeat(5, 1fr);
-  gap:25px;
+  gap:20px;
   padding:20px;
 }
 
 .anio{
-  background:#fff;
+  background:white;
   border-radius:20px;
   padding:15px;
   box-shadow:0 6px 15px rgba(0,0,0,0.05);
@@ -55,19 +51,18 @@ h2{
   padding:8px;
   border-radius:20px;
   font-size:14px;
-  margin-bottom:15px;
 }
 
 .semestres{
   display:grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns:1fr 1fr;
   gap:10px;
+  margin-top:10px;
 }
 
 .semestre h4{
   text-align:center;
   font-size:12px;
-  margin:5px 0 10px;
   color:#777;
 }
 
@@ -78,7 +73,7 @@ h2{
   margin-bottom:8px;
   font-size:11px;
   cursor:pointer;
-  transition:0.2s;
+  transition:.2s;
   position:relative;
 }
 
@@ -109,7 +104,7 @@ h2{
   transform:translateX(-50%);
   background:#333;
   color:white;
-  padding:6px 8px;
+  padding:6px;
   border-radius:8px;
   font-size:10px;
   white-space:nowrap;
@@ -130,31 +125,74 @@ h2{
 
 <script>
 const ramos = [
-  // Año 1
+  // ===== AÑO 1 =====
   {id:"EDU107",n:"Taller Comprensión Oral y Escrita",a:1,s:1,req:[]},
   {id:"CQU110",n:"Química",a:1,s:1,req:[]},
   {id:"CBI111",n:"Biología Celular",a:1,s:1,req:[]},
   {id:"MAT100",n:"Matemática General",a:1,s:1,req:[]},
-  {id:"CVE121",n:"Introducción a la Med. Vet.",a:1,s:1,req:[]},
+  {id:"CVE121",n:"Introducción a la Medicina Veterinaria",a:1,s:1,req:[]},
 
-  {id:"CVE241",n:"Anatomía Canino y Equino",a:1,s:2,req:[]},
+  {id:"CVE241",n:"Anatomía del Canino y Equino",a:1,s:2,req:[]},
   {id:"LCE001",n:"Inglés I",a:1,s:2,req:[]},
   {id:"AES513",n:"Bioestadística",a:1,s:2,req:["MAT100"]},
   {id:"CQU310",n:"Bioquímica",a:1,s:2,req:["CQU110"]},
   {id:"CVE221",n:"Histología y Embriología",a:1,s:2,req:[]},
 
-  // Año 2
+  // ===== AÑO 2 =====
   {id:"CVE312",n:"Anatomía Comparada",a:2,s:3,req:["CVE241"]},
   {id:"LCE002",n:"Inglés II",a:2,s:3,req:["LCE001"]},
   {id:"CVE003",n:"Práctica Básica",a:2,s:3,req:["CVE121","CVE241"]},
-  {id:"CVE3317",n:"Medio Ambiente",a:2,s:3,req:["CBI111"]},
+  {id:"CVE3317",n:"Medio Ambiente y Gestión Ambiental",a:2,s:3,req:["CBI111"]},
   {id:"CVE211",n:"Zoología",a:2,s:3,req:["CBI111","CVE221"]},
 
   {id:"CVE421",n:"Fisiología Animal",a:2,s:4,req:["CVE241","CQU310"]},
-  {id:"CVE440",n:"Administración Vet.",a:2,s:4,req:[]},
-  {id:"CBI329",n:"Microbiología",a:2,s:4,req:["CBI111"]},
+  {id:"CVE440",n:"Administración y Emprendimiento Veterinario",a:2,s:4,req:[]},
+  {id:"CBI329",n:"Microbiología General y Veterinaria",a:2,s:4,req:["CBI111"]},
   {id:"CBI314",n:"Genética",a:2,s:4,req:["AES513"]},
-  {id:"CVE425",n:"Enf. Parasitarias",a:2,s:4,req:["CVE211"]},
+  {id:"CVE425",n:"Enfermedades Parasitarias",a:2,s:4,req:["CVE211"]},
+
+  // ===== AÑO 3 =====
+  {id:"CVE544",n:"Nutrición y Alimentación Animal",a:3,s:5,req:["CQU310"]},
+  {id:"CVE551",n:"Tecnología de los Alimentos",a:3,s:5,req:["CBI329"]},
+  {id:"CVE552",n:"Estrategia y Bienestar Animal",a:3,s:5,req:["CVE221"]},
+  {id:"CVE531",n:"Fisiopatología",a:3,s:5,req:["CVE421"]},
+  {id:"CVE443",n:"Reproducción e Inseminación Artificial",a:3,s:5,req:["CVE421"]},
+  {id:"CVE323",n:"Inmunología",a:3,s:5,req:["CBI329"]},
+
+  {id:"CVE642",n:"Producción Avícola",a:3,s:6,req:["CVE544","CVE552"]},
+  {id:"CVE631",n:"Farmacología y Toxicología",a:3,s:6,req:["CVE421"]},
+  {id:"CVE551B",n:"Control de Calidad de los Alimentos",a:3,s:6,req:["CVE425","CVE551"]},
+  {id:"CVE633",n:"Enfermedades Infecciosas",a:3,s:6,req:["CVE323"]},
+  {id:"CVE533",n:"Obstetricia y Ginecología",a:3,s:6,req:["CVE443"]},
+  {id:"CVE632",n:"Patología de Sistemas",a:3,s:6,req:["CBI329"]},
+
+  // ===== AÑO 4 =====
+  {id:"CVE742",n:"Producción de Ovinos y Caprinos",a:4,s:7,req:["CBI314"]},
+  {id:"CVE744",n:"Producción Porcina",a:4,s:7,req:["CVE443","CVE3317"]},
+  {id:"CVE752",n:"Epidemiología Veterinaria",a:4,s:7,req:["CVE633"]},
+  {id:"CVE732",n:"Semiología",a:4,s:7,req:["CVE631","CVE531","CVE312"]},
+  {id:"CVE701",n:"Práctica Intermedia",a:4,s:7,req:["CVE631","CVE533"]},
+  {id:"CVE792",n:"Laboratorio Clínico",a:4,s:7,req:["CVE632"]},
+
+  {id:"CVE803",n:"Medicina de Felinos y Caninos",a:4,s:8,req:["CVE792","CVE732"]},
+  {id:"CVE835",n:"Cirugía General de Pequeños Animales",a:4,s:8,req:["CVE732"]},
+  {id:"CVE805",n:"Medicina de Animales Exóticos",a:4,s:8,req:["CVE792","CVE732"]},
+  {id:"CVE892",n:"Medicina de Caninos",a:4,s:8,req:["CVE792","CVE732"]},
+  {id:"CVE831",n:"Medicina de Animales Mayores",a:4,s:8,req:["CVE792","CVE732"]},
+
+  // ===== AÑO 5 =====
+  {id:"CVE911",n:"Práctica Final",a:5,s:9,req:["CVE701"]},
+  {id:"CVE902",n:"Formulación y Evaluación de Proyectos",a:5,s:9,req:["CVE440"]},
+  {id:"CVE936",n:"Patología Quirúrgica",a:5,s:9,req:["CVE835"]},
+  {id:"CVE321",n:"Metodología de la Investigación",a:5,s:9,req:["CVE752"]},
+  {id:"CVE334",n:"Diagnóstico por Imágenes",a:5,s:9,req:["CVE632"]},
+  {id:"CVE995",n:"Producción Bovinos Carne y Leche",a:5,s:9,req:["CVE835"]},
+
+  {id:"CVE305",n:"Farmacología Aplicada",a:5,s:10,req:["CVE831","CVE892"]},
+  {id:"CVE394",n:"Clínica de Animales Menores",a:5,s:10,req:["CVE334","CVE892"]},
+  {id:"CVE090",n:"Trabajo de Titulación",a:5,s:10,req:["CVE321"]},
+  {id:"CVE333",n:"Clínica de Animales Mayores",a:5,s:10,req:["CVE831","CVE334"]},
+  {id:"CVE051",n:"Salud Pública",a:5,s:10,req:["CVE551B","CVE752"]},
 ];
 
 let aprobados = JSON.parse(localStorage.getItem("aprobados")) || [];
@@ -175,7 +213,6 @@ function render(){
 
     for(let s=(a*2)-1;s<=a*2;s++){
       const sem=document.createElement("div");
-      sem.className="semestre";
       sem.innerHTML=`<h4>${s}° SEMESTRE</h4>`;
       ramos.filter(r=>r.s===s).forEach(r=>{
         const d=document.createElement("div");
@@ -191,9 +228,9 @@ function render(){
 
         d.onclick=()=>{
           if(d.classList.contains("bloqueado")) return;
-          if(aprobados.includes(r.id))
-            aprobados=aprobados.filter(x=>x!==r.id);
-          else aprobados.push(r.id);
+          aprobados.includes(r.id)
+            ? aprobados=aprobados.filter(x=>x!==r.id)
+            : aprobados.push(r.id);
           localStorage.setItem("aprobados",JSON.stringify(aprobados));
           render();
         };
@@ -205,7 +242,6 @@ function render(){
     cont.appendChild(anio);
   }
 }
-
 render();
 </script>
 
