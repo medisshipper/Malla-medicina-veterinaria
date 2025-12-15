@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Plan de Estudios – Medicina Veterinaria</title>
+
+<style>
+:root{
+  --principal:#5fcad0;
+  --principal-claro:#bfecef;
+  --gris:#e0e0e0;
+  --bloqueado:#f3c6c6;
+  --fondo:#fafafa;
+  --texto:#333;
+}
+
+body{
+  margin:0;
+  font-family: "Segoe UI", sans-serif;
+  background:var(--fondo);
+  color:var(--texto);
+}
+
+h1{
+  text-align:center;
+  margin:20px 0 5px;
+  font-size:28px;
+}
+
+h2{
+  text-align:center;
+  margin:0 0 25px;
+  font-weight:normal;
+  color:#666;
+}
+
+.malla{
+  display:grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap:25px;
+  padding:20px;
+}
+
+.anio{
+  background:#fff;
+  border-radius:20px;
+  padding:15px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.05);
+}
+
+.anio h3{
+  text-align:center;
+  background:var(--principal);
+  color:white;
+  padding:8px;
+  border-radius:20px;
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+.semestres{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+}
+
+.semestre h4{
+  text-align:center;
+  font-size:12px;
+  margin:5px 0 10px;
+  color:#777;
+}
+
+.ramo{
+  background:var(--gris);
+  border-radius:25px;
+  padding:10px;
+  margin-bottom:8px;
+  font-size:11px;
+  cursor:pointer;
+  transition:0.2s;
+  position:relative;
+}
+
+.ramo.aprobado{
+  background:var(--principal);
+  color:white;
+}
+
+.ramo.bloqueado{
+  background:var(--bloqueado);
+  cursor:not-allowed;
+}
+
+.ramo:hover{
+  transform:scale(1.03);
+}
+
+.codigo{
+  font-weight:bold;
+  font-size:10px;
+}
+
+.tooltip{
+  visibility:hidden;
+  position:absolute;
+  bottom:110%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#333;
+  color:white;
+  padding:6px 8px;
+  border-radius:8px;
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.ramo.bloqueado:hover .tooltip{
+  visibility:visible;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Plan de Estudios</h1>
+<h2>Medicina Veterinaria</h2>
+
+<div class="malla" id="malla"></div>
+
+<script>
+const ramos = [
+  // Año 1
+  {id:"EDU107",n:"Taller Comprensión Oral y Escrita",a:1,s:1,req:[]},
+  {id:"CQU110",n:"Química",a:1,s:1,req:[]},
+  {id:"CBI111",n:"Biología Celular",a:1,s:1,req:[]},
+  {id:"MAT100",n:"Matemática General",a:1,s:1,req:[]},
+  {id:"CVE121",n:"Introducción a la Med. Vet.",a:1,s:1,req:[]},
+
+  {id:"CVE241",n:"Anatomía Canino y Equino",a:1,s:2,req:[]},
+  {id:"LCE001",n:"Inglés I",a:1,s:2,req:[]},
+  {id:"AES513",n:"Bioestadística",a:1,s:2,req:["MAT100"]},
+  {id:"CQU310",n:"Bioquímica",a:1,s:2,req:["CQU110"]},
+  {id:"CVE221",n:"Histología y Embriología",a:1,s:2,req:[]},
+
+  // Año 2
+  {id:"CVE312",n:"Anatomía Comparada",a:2,s:3,req:["CVE241"]},
+  {id:"LCE002",n:"Inglés II",a:2,s:3,req:["LCE001"]},
+  {id:"CVE003",n:"Práctica Básica",a:2,s:3,req:["CVE121","CVE241"]},
+  {id:"CVE3317",n:"Medio Ambiente",a:2,s:3,req:["CBI111"]},
+  {id:"CVE211",n:"Zoología",a:2,s:3,req:["CBI111","CVE221"]},
+
+  {id:"CVE421",n:"Fisiología Animal",a:2,s:4,req:["CVE241","CQU310"]},
+  {id:"CVE440",n:"Administración Vet.",a:2,s:4,req:[]},
+  {id:"CBI329",n:"Microbiología",a:2,s:4,req:["CBI111"]},
+  {id:"CBI314",n:"Genética",a:2,s:4,req:["AES513"]},
+  {id:"CVE425",n:"Enf. Parasitarias",a:2,s:4,req:["CVE211"]},
+];
+
+let aprobados = JSON.parse(localStorage.getItem("aprobados")) || [];
+
+function puedeTomar(r){
+  return r.req.every(x=>aprobados.includes(x));
+}
+
+function render(){
+  const cont=document.getElementById("malla");
+  cont.innerHTML="";
+  for(let a=1;a<=5;a++){
+    const anio=document.createElement("div");
+    anio.className="anio";
+    anio.innerHTML=`<h3>${a}° AÑO</h3>`;
+    const semCont=document.createElement("div");
+    semCont.className="semestres";
+
+    for(let s=(a*2)-1;s<=a*2;s++){
+      const sem=document.createElement("div");
+      sem.className="semestre";
+      sem.innerHTML=`<h4>${s}° SEMESTRE</h4>`;
+      ramos.filter(r=>r.s===s).forEach(r=>{
+        const d=document.createElement("div");
+        d.className="ramo";
+        if(aprobados.includes(r.id)) d.classList.add("aprobado");
+        else if(!puedeTomar(r)) d.classList.add("bloqueado");
+
+        d.innerHTML=`
+          <div class="codigo">${r.id}</div>
+          ${r.n}
+          ${!puedeTomar(r)&&!aprobados.includes(r.id)?`<div class="tooltip">Falta: ${r.req.join(", ")}</div>`:""}
+        `;
+
+        d.onclick=()=>{
+          if(d.classList.contains("bloqueado")) return;
+          if(aprobados.includes(r.id))
+            aprobados=aprobados.filter(x=>x!==r.id);
+          else aprobados.push(r.id);
+          localStorage.setItem("aprobados",JSON.stringify(aprobados));
+          render();
+        };
+        sem.appendChild(d);
+      });
+      semCont.appendChild(sem);
+    }
+    anio.appendChild(semCont);
+    cont.appendChild(anio);
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
